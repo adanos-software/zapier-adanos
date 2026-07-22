@@ -32,7 +32,7 @@ export default {
       type: "string",
       required: true,
       helpText:
-        "Add a short non-secret label to distinguish this key, such as Research or Production.",
+        "Add a short non-secret label to distinguish this key, such as Research or Production. See the [connection guide](https://github.com/adanos-software/zapier-adanos/blob/main/docs/SUPPORT.md#connect-an-adanos-account).",
     },
   ],
   test,
