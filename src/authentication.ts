@@ -1,0 +1,40 @@
+import type { ZObject, Bundle, Authentication } from "zapier-platform-core";
+
+import { API_BASE_URL } from "./constants.js";
+
+const test = async (z: ZObject, bundle: Bundle) => {
+  const response = await z.request({
+    method: "GET",
+    url: `${API_BASE_URL}/reddit/stocks/v1/trending`,
+    params: { days: 1, limit: 1 },
+  });
+
+  return {
+    connected: true,
+    result_count: Array.isArray(response.data) ? response.data.length : 0,
+  };
+};
+
+export default {
+  type: "custom",
+  fields: [
+    {
+      key: "api_key",
+      label: "API Key",
+      type: "password",
+      required: true,
+      helpText:
+        "Create or copy your key from the [Adanos dashboard](https://adanos.org/register).",
+    },
+    {
+      key: "connection_name",
+      label: "Connection Name",
+      type: "string",
+      required: true,
+      helpText:
+        "Add a short non-secret label to distinguish this key, such as Research or Production.",
+    },
+  ],
+  test,
+  connectionLabel: "{{connection_name}}",
+} satisfies Authentication;
