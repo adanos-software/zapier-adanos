@@ -56,9 +56,9 @@ export default defineTrigger({
   key: "new_asset_mention",
   noun: "Asset Mention",
   display: {
-    label: "New Asset Mention",
+    label: "New Asset Mention (Professional)",
     description:
-      "Triggers when a new mention is found for a stock or crypto asset.",
+      "Triggers when a new raw mention is found for a stock or crypto asset. Requires an Adanos Professional account.",
   },
   operation: {
     type: "polling",

@@ -8,17 +8,17 @@ Polymarket in automated workflows.
 
 ### Triggers
 
-| Trigger                  | Description                                                       |
-| :----------------------- | :---------------------------------------------------------------- |
-| New Asset Mention        | Polls for new raw mentions of a configured stock or crypto asset. |
-| New Daily Trending Asset | Emits each selected trending asset once per UTC day.              |
+| Trigger                  | Description                                               |
+| :----------------------- | :-------------------------------------------------------- |
+| New Asset Mention        | Polls for new raw mentions. Requires Adanos Professional. |
+| New Daily Trending Asset | Emits each selected trending asset once per UTC day.      |
 
 ### Actions
 
 | Action               | Description                                              |
 | :------------------- | :------------------------------------------------------- |
 | Get Asset Sentiment  | Returns sentiment details for one stock or crypto asset. |
-| Get Asset Mentions   | Returns recent raw mentions as line items.               |
+| Get Asset Mentions   | Returns raw mentions. Requires Adanos Professional.      |
 | Get Trending Assets  | Returns the highest-buzz assets as line items.           |
 | Get Market Sentiment | Returns an aggregate market sentiment snapshot.          |
 | Compare Assets       | Compares sentiment for 2-10 stocks or crypto assets.     |
@@ -26,6 +26,10 @@ Polymarket in automated workflows.
 
 Stock steps display a source selector for Reddit, X / FinTwit, financial news,
 and Polymarket. Crypto steps use Reddit and do not display that field.
+
+Raw mention rows are available only on the Adanos Professional plan. This
+applies to **New Asset Mention** and **Get Asset Mentions**. All other included
+steps can be used with Free, subject to its quota and lookback limits.
 
 ## Authentication
 

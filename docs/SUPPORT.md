@@ -43,6 +43,10 @@ Requests outside the connected plan's lookback return a clear validation error.
 identifiers for deduplication. Set the result limit high enough to cover the
 number of mentions expected between Zap polls, up to 100.
 
+**New Asset Mention** and **Get Asset Mentions** require an Adanos Professional
+account because they return raw mention rows. Free and Hobby accounts can use
+the aggregate sentiment, trending, market, comparison, and search steps.
+
 **New Daily Trending Asset** emits each selected asset once per UTC date. It does
 not fire repeatedly when an asset changes rank during the same day.
 

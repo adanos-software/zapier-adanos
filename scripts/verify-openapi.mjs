@@ -61,6 +61,16 @@ for (const [path, parameters] of [
   }
 }
 
+for (const path of [
+  "/reddit/stocks/v1/stock/{ticker}/mentions",
+  "/reddit/crypto/v1/token/{symbol}/mentions",
+]) {
+  const description = paths[path]?.get?.description ?? "";
+  if (!description.includes("Professional account required")) {
+    throw new Error(`Raw mentions plan requirement missing from ${path}`);
+  }
+}
+
 const apiKey = spec.components?.securitySchemes?.ApiKeyAuth;
 if (
   apiKey?.type !== "apiKey" ||

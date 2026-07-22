@@ -60,8 +60,9 @@ export default defineCreate({
   key: "get_asset_mentions",
   noun: "Asset Mentions",
   display: {
-    label: "Get Asset Mentions",
-    description: "Gets recent raw mentions for a stock or crypto asset.",
+    label: "Get Asset Mentions (Professional)",
+    description:
+      "Gets recent raw mentions for a stock or crypto asset. Requires an Adanos Professional account.",
   },
   operation: {
     inputFields,
