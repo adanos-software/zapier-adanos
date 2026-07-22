@@ -23,14 +23,14 @@ The PNG logo is square, transparent, 512x512 pixels, and contains no text.
 1. Authenticate the CLI with the Zapier account that will own the integration:
 
    ```bash
-   npx zapier-platform login
+   npx --yes zapier-platform-cli@19.0.0 login
    ```
 
 2. Register and upload the integration:
 
    ```bash
-   npx zapier-platform register "Adanos"
-   npx zapier-platform push
+   npx --yes zapier-platform-cli@19.0.0 register "Adanos"
+   npx --yes zapier-platform-cli@19.0.0 push
    ```
 
 3. Open the integration at [developer.zapier.com](https://developer.zapier.com/)

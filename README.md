@@ -55,7 +55,7 @@ npm ci
 npm test
 npm run build
 npm run verify:openapi
-npx zapier-platform validate --without-style
+npx --yes zapier-platform-cli@19.0.0 validate --without-style
 ```
 
 The OpenAPI verification checks the production API for every endpoint and query
@@ -67,9 +67,9 @@ authentication, error handling, routing, input normalization, and polling IDs.
 Deployment requires an administrator of the Adanos Zapier integration:
 
 ```bash
-npx zapier-platform login
-npx zapier-platform register "Adanos"
-npx zapier-platform push
+npx --yes zapier-platform-cli@19.0.0 login
+npx --yes zapier-platform-cli@19.0.0 register "Adanos"
+npx --yes zapier-platform-cli@19.0.0 push
 ```
 
 See [docs/PUBLISHING.md](docs/PUBLISHING.md) for the complete marketplace review
