@@ -41,12 +41,15 @@ The PNG logo is square, transparent, 512x512 pixels, and contains no text.
 
 Before submission, provision a non-expiring account for
 `integration-testing@zapier.com` with access to every supported endpoint. The
-account must not use a trial quota. Supply its API key only through Zapier's
-private review form, never in this repository or an issue.
+account must be on the Professional plan because the raw asset mention trigger
+and action require Professional access. It must not use a trial quota. Supply
+its API key only through Zapier's private review form, never in this repository
+or an issue.
 
 ## Functional review
 
-Create and retain enabled test Zaps for all eight steps:
+Create and retain enabled test Zaps for all eight steps using the Professional
+review account:
 
 - New Asset Mention
 - New Daily Trending Asset
