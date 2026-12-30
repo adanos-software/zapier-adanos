@@ -65,8 +65,8 @@ for (const path of [
   "/reddit/stocks/v1/stock/{ticker}/mentions",
   "/reddit/crypto/v1/token/{symbol}/mentions",
 ]) {
-  const description = paths[path]?.get?.description ?? "";
-  if (!description.includes("Professional account required")) {
+  const description = paths[path]?.get?.responses?.["403"]?.description ?? "";
+  if (!description.includes("needs the Professional plan")) {
     throw new Error(`Raw mentions plan requirement missing from ${path}`);
   }
 }
