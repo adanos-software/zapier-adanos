@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import zapier from "zapier-platform-core";
 import type { ZObject } from "zapier-platform-core";
 
@@ -9,6 +9,7 @@ import {
   normalizeSymbol,
   parseSymbols,
   periodDays,
+  periodStart,
   resultLimit,
   resolveSource,
 } from "../client.js";
@@ -36,6 +37,13 @@ describe("client helpers", () => {
       "NVDA",
       "MSFT",
     ]);
+  });
+
+  it("starts a window on the first UTC day, today included", () => {
+    vi.useFakeTimers({ now: new Date("2026-03-01T00:30:00Z") });
+    expect(periodStart(1)).toBe("2026-03-01");
+    expect(periodStart(7)).toBe("2026-02-23");
+    vi.useRealTimers();
   });
 
   it("uses safe defaults only for omitted numeric inputs", () => {

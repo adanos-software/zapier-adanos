@@ -10,6 +10,7 @@ import {
   getJson,
   parseSymbols,
   periodDays,
+  periodStart,
   resolveAssetType,
   resolveSource,
   stableId,
@@ -53,7 +54,7 @@ const perform = (async (z, bundle) => {
     z,
     `${basePath(bundle.inputData)}/compare`,
     {
-      days,
+      from: periodStart(days),
       [parameter]: symbols.join(","),
     },
   );

@@ -9,6 +9,7 @@ import {
   detailPath,
   getJson,
   periodDays,
+  periodStart,
   requireSymbol,
   resultLimit,
   resolveSource,
@@ -39,7 +40,7 @@ const perform = (async (z, bundle) => {
   const data = await getJson<JsonRecord>(
     z,
     `${detailPath(bundle.inputData, symbol)}/mentions`,
-    { days, limit, offset: 0 },
+    { from: periodStart(days), limit, offset: 0 },
   );
 
   return withContext(data, bundle.inputData, {

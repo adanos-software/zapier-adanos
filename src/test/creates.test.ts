@@ -2,6 +2,7 @@ import nock from "nock";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import zapier from "zapier-platform-core";
 
+import { periodStart } from "../client.js";
 import App from "../index.js";
 
 const appTester = zapier.createAppTester(App);
@@ -19,7 +20,7 @@ describe("actions", () => {
       reqheaders: { "X-API-Key": authData.api_key },
     })
       .get("/news/stocks/v1/stock/NVDA")
-      .query({ days: 7 })
+      .query({ from: periodStart(7) })
       .reply(200, { ticker: "NVDA", buzz_score: 82.5 });
 
     const result = await appTester(
@@ -47,7 +48,7 @@ describe("actions", () => {
   it("gets paged crypto mentions", async () => {
     nock("https://api.adanos.org")
       .get("/reddit/crypto/v1/token/BTC/mentions")
-      .query({ days: 30, limit: 50, offset: 0 })
+      .query({ from: periodStart(30), limit: 50, offset: 0 })
       .reply(200, {
         symbol: "BTC",
         period_days: 30,
@@ -80,7 +81,7 @@ describe("actions", () => {
   it("gets trending assets as line items", async () => {
     nock("https://api.adanos.org")
       .get("/x/stocks/v1/trending")
-      .query({ days: 7, limit: 10, offset: 0 })
+      .query({ from: periodStart(7), limit: 10, offset: 0 })
       .reply(200, [{ ticker: "AAPL" }, { ticker: "NVDA" }]);
 
     const result = await appTester(
@@ -103,7 +104,7 @@ describe("actions", () => {
   it("gets aggregate market sentiment", async () => {
     nock("https://api.adanos.org")
       .get("/polymarket/stocks/v1/market-sentiment")
-      .query({ days: 14 })
+      .query({ from: periodStart(14) })
       .reply(200, { sentiment_score: 0.25, active_tickers: 12 });
 
     const result = await appTester(
@@ -128,7 +129,7 @@ describe("actions", () => {
   it("uses the crypto compare parameter", async () => {
     nock("https://api.adanos.org")
       .get("/reddit/crypto/v1/compare")
-      .query({ days: 7, symbols: "BTC,ETH" })
+      .query({ from: periodStart(7), symbols: "BTC,ETH" })
       .reply(200, { period_days: 7, results: [{ symbol: "BTC" }] });
 
     const result = await appTester(

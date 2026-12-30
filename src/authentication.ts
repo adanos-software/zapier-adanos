@@ -1,12 +1,13 @@
 import type { ZObject, Bundle, Authentication } from "zapier-platform-core";
 
+import { periodStart } from "./client.js";
 import { API_BASE_URL } from "./constants.js";
 
 const test = async (z: ZObject, bundle: Bundle) => {
   const response = await z.request({
     method: "GET",
     url: `${API_BASE_URL}/reddit/stocks/v1/trending`,
-    params: { days: 1, limit: 1 },
+    params: { from: periodStart(1), limit: 1 },
   });
 
   return {
@@ -24,7 +25,7 @@ export default {
       type: "password",
       required: true,
       helpText:
-        "Create or copy your key from the [Adanos dashboard](https://adanos.org/register).",
+        "Create or copy your key from the [Adanos dashboard](https://adanos.com/register).",
     },
     {
       key: "connection_name",

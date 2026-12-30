@@ -46,10 +46,10 @@ function parameterNames(path) {
 }
 
 for (const [path, parameters] of [
-  ["/reddit/stocks/v1/stock/{ticker}/mentions", ["days", "limit", "offset"]],
-  ["/reddit/crypto/v1/token/{symbol}/mentions", ["days", "limit", "offset"]],
-  ["/reddit/stocks/v1/compare", ["days", "tickers"]],
-  ["/reddit/crypto/v1/compare", ["days", "symbols"]],
+  ["/reddit/stocks/v1/stock/{ticker}/mentions", ["from", "limit", "offset"]],
+  ["/reddit/crypto/v1/token/{symbol}/mentions", ["from", "limit", "offset"]],
+  ["/reddit/stocks/v1/compare", ["from", "tickers"]],
+  ["/reddit/crypto/v1/compare", ["from", "symbols"]],
   ["/reddit/stocks/v1/search", ["q", "limit"]],
   ["/reddit/crypto/v1/search", ["q", "limit"]],
 ]) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 - Unreleased
+
+- Send the documented `from` date instead of the deprecated `days` parameter.
+  Lookback Days works as before.
+- Update `semver` to a version without the reported denial-of-service issue.
+- Link to adanos.com.
+
 ## 1.0.1 - 2026-07-22
 
 - Mark raw mention triggers and actions as Professional-only in Zapier.
