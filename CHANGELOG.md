@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.2 - Unreleased
+## 1.0.2 - 2026-12-30
 
 - Send the documented `from` date instead of the deprecated `days` parameter.
   Lookback Days works as before.
