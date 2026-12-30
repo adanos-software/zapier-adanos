@@ -2,6 +2,7 @@ import nock from "nock";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import zapier from "zapier-platform-core";
 
+import { periodStart } from "../client.js";
 import App from "../index.js";
 
 const appTester = zapier.createAppTester(App);
@@ -20,7 +21,7 @@ describe("polling triggers", () => {
   it("returns newest mentions with stable primary IDs", async () => {
     nock("https://api.adanos.org")
       .get("/x/stocks/v1/stock/TSLA/mentions")
-      .query({ days: 7, limit: 20, offset: 0 })
+      .query({ from: periodStart(7), limit: 20, offset: 0 })
       .reply(200, {
         ticker: "TSLA",
         count: 2,
@@ -68,7 +69,7 @@ describe("polling triggers", () => {
 
     nock("https://api.adanos.org")
       .get("/reddit/crypto/v1/trending")
-      .query({ days: 7, limit: 2, offset: 0 })
+      .query({ from: periodStart(7), limit: 2, offset: 0 })
       .reply(200, [
         { symbol: "BTC", name: "Bitcoin", buzz_score: 91.2 },
         { symbol: "ETH", name: "Ethereum", buzz_score: 84.1 },

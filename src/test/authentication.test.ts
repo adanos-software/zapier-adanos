@@ -2,6 +2,7 @@ import nock from "nock";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import zapier from "zapier-platform-core";
 
+import { periodStart } from "../client.js";
 import App from "../index.js";
 
 const appTester = zapier.createAppTester(App);
@@ -16,7 +17,7 @@ describe("authentication", () => {
       reqheaders: { "X-API-Key": apiKey },
     })
       .get("/reddit/stocks/v1/trending")
-      .query({ days: 1, limit: 1 })
+      .query({ from: periodStart(1), limit: 1 })
       .reply(200, [{ ticker: "AAPL" }]);
 
     const result = await appTester(App.authentication.test, {

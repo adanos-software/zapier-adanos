@@ -1,6 +1,6 @@
 # Adanos for Zapier
 
-Official Zapier integration for [Adanos Market Sentiment](https://adanos.org/).
+Official Zapier integration for [Adanos Market Sentiment](https://adanos.com/).
 Use stock and crypto sentiment from Reddit, X / FinTwit, financial news, and
 Polymarket in automated workflows.
 
@@ -36,7 +36,7 @@ steps can be used with Free, subject to its quota and lookback limits.
 Each user connects their own Adanos API key. The integration sends the key only
 in the `X-API-Key` header to `https://api.adanos.org`.
 
-Create an API key at [adanos.org/register](https://adanos.org/register).
+Create an API key at [adanos.com/register](https://adanos.com/register).
 
 ## Adanos plans
 
@@ -85,7 +85,7 @@ troubleshooting guidance.
 - [Adanos API documentation](https://api.adanos.org/docs)
 - [Adanos OpenAPI specification](https://api.adanos.org/openapi.json)
 - [Zapier Platform documentation](https://docs.zapier.com/platform)
-- [Support](mailto:contact@adanos.org)
+- [Support](mailto:contact@adanos.com)
 
 ## License
 

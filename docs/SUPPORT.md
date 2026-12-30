@@ -8,7 +8,7 @@ and supported assets.
 ## Connect an Adanos account
 
 1. Create or retrieve an API key at
-   [adanos.org/register](https://adanos.org/register).
+   [adanos.com/register](https://adanos.com/register).
 2. Add an Adanos step to a Zap.
 3. Choose **Connect a new account**.
 4. Paste the API key into Zapier's authentication window.
@@ -76,6 +76,6 @@ only mentions or daily snapshots not seen after that poll trigger the Zap.
 
 ## Support
 
-For API and integration support, email [contact@adanos.org](mailto:contact@adanos.org).
+For API and integration support, email [contact@adanos.com](mailto:contact@adanos.com).
 Include the Zap step name, asset type, source, and the error message, but never
 send an API key by email.

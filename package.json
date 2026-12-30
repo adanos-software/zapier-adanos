@@ -1,8 +1,8 @@
 {
   "name": "zapier-adanos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Adanos is a market sentiment API for stocks and crypto using social, news, and prediction-market signals.",
-  "homepage": "https://adanos.org/",
+  "homepage": "https://adanos.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/adanos-software/zapier-adanos.git"
@@ -36,7 +36,8 @@
     "vitest": "^4.1.10"
   },
   "overrides": {
-    "form-data": "4.0.6"
+    "form-data": "4.0.6",
+    "semver": "^7.8.6"
   },
   "private": true,
   "exports": "./dist/index.js",

@@ -77,6 +77,13 @@ export function periodDays(z: ZObject, value: unknown): number {
   return integerInRange(z, value, DEFAULT_DAYS, 1, 365, "Lookback Days");
 }
 
+/** First UTC day of a window of `days` calendar days that ends today. */
+export function periodStart(days: number): string {
+  const start = new Date();
+  start.setUTCDate(start.getUTCDate() - (days - 1));
+  return start.toISOString().slice(0, 10);
+}
+
 export function resultLimit(z: ZObject, value: unknown): number {
   return integerInRange(
     z,

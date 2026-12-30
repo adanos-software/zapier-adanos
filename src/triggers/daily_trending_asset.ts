@@ -9,6 +9,7 @@ import {
   basePath,
   getJson,
   periodDays,
+  periodStart,
   recordArray,
   resultLimit,
   resolveAssetType,
@@ -34,7 +35,7 @@ const perform = (async (z, bundle) => {
   const limit = resultLimit(z, bundle.inputData.limit);
   const assets = recordArray(
     await getJson<unknown>(z, `${basePath(bundle.inputData)}/trending`, {
-      days,
+      from: periodStart(days),
       limit,
       offset: 0,
     }),

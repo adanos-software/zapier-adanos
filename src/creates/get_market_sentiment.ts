@@ -9,6 +9,7 @@ import {
   basePath,
   getJson,
   periodDays,
+  periodStart,
   resolveSource,
   stableId,
   withContext,
@@ -31,7 +32,7 @@ const perform = (async (z, bundle) => {
   const data = await getJson<JsonRecord>(
     z,
     `${basePath(bundle.inputData)}/market-sentiment`,
-    { days },
+    { from: periodStart(days) },
   );
 
   return withContext(data, bundle.inputData, {

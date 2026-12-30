@@ -10,6 +10,7 @@ import {
   getJson,
   mentionId,
   periodDays,
+  periodStart,
   recordArray,
   requireSymbol,
   resultLimit,
@@ -40,7 +41,7 @@ const perform = (async (z, bundle) => {
   const response = await getJson<JsonRecord>(
     z,
     `${detailPath(bundle.inputData, symbol)}/mentions`,
-    { days, limit, offset: 0 },
+    { from: periodStart(days), limit, offset: 0 },
   );
 
   return recordArray(response.results).map((mention) => ({
